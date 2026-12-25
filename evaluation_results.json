@@ -1,0 +1,190 @@
+{
+  "model_name": "ProsusAI/finbert",
+  "dataset_name": "evaluation_dataset.csv",
+  "dataset_note": "Curated sanity benchmark for engineering validation and comparison. Not a substitute for large academic benchmarks such as Financial PhraseBank.",
+  "evaluated_at_utc": "2026-12-25 14:39:45 UTC",
+  "sample_count": 45,
+  "class_distribution": {
+    "positive": 15,
+    "neutral": 15,
+    "negative": 15
+  },
+  "labels": [
+    "positive",
+    "neutral",
+    "negative"
+  ],
+  "finbert": {
+    "accuracy": 0.9111,
+    "macro_f1": 0.911,
+    "weighted_f1": 0.911,
+    "per_class": {
+      "positive": {
+        "precision": 0.9333,
+        "recall": 0.9333,
+        "f1": 0.9333,
+        "support": 15
+      },
+      "neutral": {
+        "precision": 0.9286,
+        "recall": 0.8667,
+        "f1": 0.8966,
+        "support": 15
+      },
+      "negative": {
+        "precision": 0.875,
+        "recall": 0.9333,
+        "f1": 0.9032,
+        "support": 15
+      }
+    },
+    "confusion_matrix": [
+      [
+        14,
+        0,
+        1
+      ],
+      [
+        1,
+        13,
+        1
+      ],
+      [
+        0,
+        1,
+        14
+      ]
+    ],
+    "ece": 0.0867,
+    "brier_score": 0.1253,
+    "reliability_bins": [
+      {
+        "bin_start": 0.4,
+        "bin_end": 0.5,
+        "count": 1,
+        "avg_confidence": 0.436,
+        "accuracy": 1.0
+      },
+      {
+        "bin_start": 0.5,
+        "bin_end": 0.6,
+        "count": 3,
+        "avg_confidence": 0.5624,
+        "accuracy": 0.3333
+      },
+      {
+        "bin_start": 0.7,
+        "bin_end": 0.8,
+        "count": 1,
+        "avg_confidence": 0.7892,
+        "accuracy": 0.0
+      },
+      {
+        "bin_start": 0.8,
+        "bin_end": 0.9,
+        "count": 9,
+        "avg_confidence": 0.8726,
+        "accuracy": 0.8889
+      },
+      {
+        "bin_start": 0.9,
+        "bin_end": 1.0,
+        "count": 31,
+        "avg_confidence": 0.9446,
+        "accuracy": 1.0
+      }
+    ]
+  },
+  "keyword_baseline": {
+    "accuracy": 0.6889,
+    "macro_f1": 0.6844,
+    "weighted_f1": 0.6844,
+    "per_class": {
+      "positive": {
+        "precision": 1.0,
+        "recall": 0.4,
+        "f1": 0.5714,
+        "support": 15
+      },
+      "neutral": {
+        "precision": 0.5172,
+        "recall": 1.0,
+        "f1": 0.6818,
+        "support": 15
+      },
+      "negative": {
+        "precision": 1.0,
+        "recall": 0.6667,
+        "f1": 0.8,
+        "support": 15
+      }
+    },
+    "confusion_matrix": [
+      [
+        6,
+        9,
+        0
+      ],
+      [
+        0,
+        15,
+        0
+      ],
+      [
+        0,
+        5,
+        10
+      ]
+    ],
+    "description": "utils.detect_financial_jargon() lexical rule baseline"
+  },
+  "comparison_delta": {
+    "accuracy_gain": 0.2222,
+    "macro_f1_gain": 0.2266
+  },
+  "latency_ms": {
+    "mean": 45.82,
+    "median": 43.41,
+    "p95": 51.83,
+    "total_seconds": 2.06
+  },
+  "errors": [
+    {
+      "headline": "JPMorgan Chase reports higher net interest income and hikes dividend",
+      "true_label": "positive",
+      "predicted_label": "negative",
+      "positive_prob": 0.403,
+      "neutral_prob": 0.0212,
+      "negative_prob": 0.5758,
+      "polarity": -0.1727
+    },
+    {
+      "headline": "Paytm Payments Bank faces strict regulatory restrictions on deposits",
+      "true_label": "negative",
+      "predicted_label": "neutral",
+      "positive_prob": 0.018,
+      "neutral_prob": 0.5349,
+      "negative_prob": 0.4471,
+      "polarity": -0.4291
+    },
+    {
+      "headline": "Trading volume on the NSE remained close to its 30-day average today",
+      "true_label": "neutral",
+      "predicted_label": "positive",
+      "positive_prob": 0.7892,
+      "neutral_prob": 0.0977,
+      "negative_prob": 0.1131,
+      "polarity": 0.6761
+    },
+    {
+      "headline": "S&P 500 index closed little changed following mixed sector trading",
+      "true_label": "neutral",
+      "predicted_label": "negative",
+      "positive_prob": 0.0659,
+      "neutral_prob": 0.0466,
+      "negative_prob": 0.8875,
+      "polarity": -0.8217
+    }
+  ],
+  "error_count": 4
+}
