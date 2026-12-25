@@ -1,6 +1,7 @@
 # Finance Impact Analyzer
 
-**An AI-Powered Financial Intelligence & Market Impact Analytics Platform**
+**An AI-Powered Financial Intelligence & Market Impact Analytics
+Platform**
 
 **Project Owner & Lead Developer: Rohit Mahajan**
 
@@ -11,342 +12,401 @@
 ![Plotly](https://img.shields.io/badge/Charts-Plotly-3F4F75?style=flat-square&logo=plotly&logoColor=white)
 ![Tests](https://img.shields.io/badge/Unit%20Tests-81%20Passed-059669?style=flat-square)
 
----
+## 🚀 Live Demo
 
-## Project Ownership
+**[Open Finance Impact
+Analyzer](https://finance-impact-analyzer-mxzwwkstssrjwimffynnbp.streamlit.app/)**
 
-**Finance Impact Analyzer – Rohit Mahajan** is a personal portfolio project owned, maintained, and led by **Rohit Mahajan**.
+Explore financial headline sentiment, live market news, historical news
+impact, and the AI Research Copilot. The public demo does not require a
+login. Core features work without mandatory API keys.
 
-Rohit Mahajan is responsible for the customized project direction, project management, enhancements, integration, testing, documentation, and deployment. The customized portfolio edition is independently maintained and developed under Rohit Mahajan's leadership.
-
-### Project Owner
-
-**Rohit Mahajan**
-
-- **Project Owner**
-- **Lead Developer**
-- **Repository Owner**
-- **Project Maintainer**
-
-| Channel | Link |
-| :--- | :--- |
-| **GitHub Profile** | `[Add GitHub profile URL]` |
-| **LinkedIn Profile** | `[Add LinkedIn profile URL]` |
-| **Portfolio Website** | `[Add portfolio website URL]` |
-| **Contact Email** | `[Add contact email]` |
-
----
-
-## Table of Contents
-
-- [Project Ownership](#project-ownership)
-- [Project Overview](#project-overview)
-- [Problem Statement](#problem-statement)
-- [Project Objectives](#project-objectives)
-- [Key Features](#key-features)
-- [Technology Stack](#technology-stack)
-- [System Architecture](#system-architecture)
-- [Measured Model Performance](#measured-model-performance)
-- [Project Structure](#project-structure)
-- [Installation & Local Execution](#installation--local-execution)
-- [API & Secrets Configuration](#api--secrets-configuration)
-- [Testing](#testing)
-- [Deployment](#deployment)
-- [Screenshots](#screenshots)
-- [Known Limitations](#known-limitations)
-- [Financial Disclaimer](#financial-disclaimer)
-- [Original Source Acknowledgment](#original-source-acknowledgment)
-- [License & Usage Note](#license--usage-note)
-
----
+> **Demo note:** The first request may take longer while the FinBERT
+> model and application resources initialize. Availability and response
+> times depend on the hosting service and third-party data providers.
 
 ## Project Overview
 
-**Finance Impact Analyzer – Rohit Mahajan** combines financial-domain NLP (**`ProsusAI/finbert`**), real-time financial news retrieval, exchange-timezone-aware historical event studies, leave-one-out Explainable AI, quantitative model evaluation, and a grounded **AI Research Copilot** inside a unified **Light/Dark FinTech SaaS** dashboard supporting both **US/global** and **Indian NSE/BSE** equities.
+**Finance Impact Analyzer** combines financial-domain natural language
+processing using `ProsusAI/finbert`, financial news retrieval,
+exchange-timezone-aware historical event studies, explainable AI, model
+evaluation, and a grounded AI Research Copilot in a unified Light/Dark
+Streamlit dashboard.
 
-Public demo access is enabled out of the box — **no login** and **no mandatory API keys** are required.
-
----
+The application supports US/global and Indian NSE/BSE equities. It is
+designed as an educational and portfolio demonstration project, not as a
+financial advisory service.
 
 ## Problem Statement
 
-Generic sentiment tools and headline feeds leave investors, analysts, and learners without grounded context on:
+Generic sentiment tools and headline feeds often lack the context needed
+to interpret financial news:
 
-1. **Financial-domain sentiment & uncertainty** — terms like *liability*, *cuts*, or *hikes* carry domain-specific meaning in financial text.
-2. **Company relevance** — ticker feeds frequently mix unrelated companies, multi-company roundups, or ambiguous words.
-3. **Post-news price associations** — evaluating how prices behaved across real trading sessions (`+1`, `+3`, `+5`, `+10` trading days) without look-ahead bias or timezone errors.
-4. **Model transparency** — verifying *why* an AI model made a prediction and measuring real accuracy, calibration, and error modes against a rule-based baseline.
-
----
+1.  **Financial-domain sentiment:** Terms such as *liability*, *cuts*,
+    and *hikes* can have context-dependent meanings in financial text.
+2.  **Company relevance:** News feeds can contain unrelated companies,
+    ambiguous names, and multi-company roundups.
+3.  **Post-news price analysis:** News-related price movements need to
+    be aligned with actual trading sessions and exchange time zones.
+4.  **Model transparency:** Predictions should be explainable and
+    evaluated using measurable metrics rather than presented as
+    unquestionable outputs.
 
 ## Project Objectives
 
-- Deliver reliable, domain-specific sentiment analysis using a single shared cached **`ProsusAI/finbert`** model.
-- Prevent misleading sentiment-only calls by requiring **real technical confirmation** for `Strong Buy` / `Strong Sell` signals and transparently flagging conflicts.
-- Provide genuine **Explainable AI** (word-level leave-one-out occlusion + faithfulness check) and **measured evaluation metrics** (Accuracy, Macro F1, ECE, Brier Score, latency).
-- Retrieve **genuine live financial news** (Yahoo Finance + Google News RSS + optional Finnhub) with transparent 0–100% company relevance scoring.
-- Perform **no-look-ahead-bias historical event studies** across exchange timezones (US ET / India IST).
-- Offer a **grounded RAG Research Copilot** that cites real project data with timestamps and URLs and never fabricates financial figures.
-
----
+-   Perform financial-domain sentiment analysis using a shared, cached
+    `ProsusAI/finbert` model.
+-   Combine sentiment with technical indicators and flag conflicts
+    instead of relying on sentiment alone for strong signals.
+-   Explain model predictions using word-level leave-one-out occlusion
+    and evaluate model performance.
+-   Retrieve financial news and score its relevance to a selected
+    company.
+-   Analyze historical price movements after news events while
+    accounting for exchange calendars and time zones.
+-   Provide a grounded research assistant that cites available project
+    data and applies financial safety guardrails.
 
 ## Key Features
 
-| Workspace | Core Capabilities |
-| :--- | :--- |
-| **1. Headline & Stock Analyzer** | Company-name & ticker resolution (US & NSE/BSE India, currency-aware `$`/`₹`/`£`/`€`/`¥`), 5-tier FinBERT sentiment + probability bars, separate confidence vs. relevance scoring, combined `Strong Buy`–`Strong Sell` signal with conflict detection, 5 inner analysis tabs, immediate sidebar **Recent Analyses** cards, and sanitized CSV export. |
-| **2. Live Financial News** | Zero-key **Yahoo Finance** + **Google News RSS** (+ optional **Finnhub API**), headline deduplication, safe URL checks, 0–100% company relevance scoring, `Highly Relevant Only (≥ 70%)` toggle, sentiment filter pills, shared FinBERT scoring, and refresh control. |
-| **3. Historical News Impact** | Reuses real news with valid UTC timestamps and Yahoo Finance OHLCV, exchange-local cutoff alignment (**US ET `16:00`**, **India IST `15:30`**, UK/EU/JP) preventing look-ahead bias, `+1`/`+3`/`+5`/`+10` trading-day returns (`Pending` when unclosed), multi-event aggregation, and interactive event-trajectory charts. |
-| **4. AI Research Copilot** | Grounded RAG chat over `live_news.py`, `utils.py`, `historical_impact.py`, `explainability.py`, and `evaluation.py`; supports comparisons (e.g., `NVIDIA vs AMD`), numbered citations with timestamps/freshness/links, optional **Gemini** / **OpenAI-compatible** REST, deterministic local fallback, and financial safety guardrails. |
+  -----------------------------------------------------------------------
+  Workspace                           Core capabilities
+  ----------------------------------- -----------------------------------
+  **Headline & Stock Analyzer**       Company and ticker resolution;
+                                      FinBERT sentiment and probability
+                                      scores; separate confidence and
+                                      relevance measures; technical
+                                      indicators; combined market signal
+                                      with conflict detection; analysis
+                                      history and CSV export.
 
-### Inside Headline & Stock Analyzer (5 Tabs)
+  **Live Financial News**             Yahoo Finance news and Google News
+                                      RSS, with optional Finnhub
+                                      integration; headline
+                                      deduplication; company relevance
+                                      scoring; sentiment filters and
+                                      refresh controls.
 
-- **Market Impact:** FinBERT classification & probability bars, confidence vs. relevance breakdown, combined signal & factor list, Candlestick + MA20/MA50 + Volume chart, and market statistics.
-- **Technical Analysis:** Bollinger Bands (20, 2σ), Wilder's RSI-14, Daily/Annual Volatility, Sharpe Ratio, Max Drawdown, and Cumulative Returns.
-- **Comparison:** Strict **date-aligned** normalized price comparison (Base = 100), outperformance, daily return correlation coefficient, and scatter plot.
-- **Explainability & Eval:** Prediction uncertainty (normalized entropy, top-2 margin), on-demand **leave-one-out word occlusion** heatmap & diverging bar chart with faithfulness check, saved FinBERT vs. keyword baseline benchmark, confusion matrix, reliability diagram, error analysis table, and custom CSV uploader (capped at 2 MB / 250 rows).
-- **Raw Data:** Structured JSON summaries, top-3 similar historical headlines (`news.csv` via cached TF-IDF with lazy FinBERT scoring), and sanitized stock CSV export.
+  **Historical News Impact**          News-to-trading-session alignment;
+                                      post-news returns at +1, +3, +5 and
+                                      +10 trading days; pending-event
+                                      handling; multi-event summaries and
+                                      trajectory charts.
 
----
+  **AI Research Copilot**             Grounded retrieval-augmented
+                                      generation (RAG); company
+                                      comparisons; numbered citations
+                                      with timestamps and source links;
+                                      optional Gemini or
+                                      OpenAI-compatible provider; local
+                                      fallback.
+  -----------------------------------------------------------------------
+
+### Headline & Stock Analyzer tabs
+
+-   **Market Impact:** FinBERT sentiment, probability bars, confidence
+    and relevance, combined signal, candlestick chart, moving averages,
+    volume and market statistics.
+-   **Technical Analysis:** Bollinger Bands, Wilder's RSI-14,
+    volatility, Sharpe ratio, maximum drawdown and cumulative returns.
+-   **Comparison:** Date-aligned normalized price comparison,
+    outperformance, return correlation and scatter plot.
+-   **Explainability & Evaluation:** Prediction uncertainty,
+    word-occlusion explanations, faithfulness checks, benchmark metrics,
+    confusion matrix, reliability diagram and error analysis.
+-   **Raw Data:** Structured analysis data, similar historical headlines
+    and sanitized CSV export.
 
 ## Technology Stack
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Language & Runtime** | Python 3.13 (compatible with Python 3.11–3.13) |
-| **Web Framework & UI** | Streamlit (`1.50+`), centralized Light/Dark FinTech design system (`ui_theme.py`) |
-| **AI / NLP** | `ProsusAI/finbert` via Hugging Face `transformers` + CPU PyTorch (`torch`) |
-| **Classical ML & Metrics** | `scikit-learn` (`TfidfVectorizer`, `cosine_similarity`, classification metrics) |
-| **Market & News Data** | `yfinance`, Google News RSS (`urllib` + `xml.etree.ElementTree`), optional Finnhub API |
-| **Optional LLM (RAG)** | Google Gemini REST (`gemini-2.5-flash`), optional OpenAI-compatible REST (`requests`) |
-| **Data & Visualization** | `pandas`, `numpy`, `plotly` (`graph_objects`, `make_subplots`) |
-| **Testing** | Python `unittest` (81 tests) + `streamlit.testing.v1.AppTest` |
-
----
+  Layer                          Technologies
+  ------------------------------ ----------------------------------------------------------
+  Language                       Python 3.11--3.13
+  Application and UI             Streamlit
+  AI / NLP                       ProsusAI/FinBERT, Hugging Face Transformers, CPU PyTorch
+  Machine learning and metrics   scikit-learn
+  Market data and news           yfinance, Google News RSS, optional Finnhub
+  Optional generative AI         Gemini REST API, OpenAI-compatible REST API
+  Data and visualization         pandas, NumPy, Plotly
+  Testing                        Python unittest, Streamlit AppTest
 
 ## System Architecture
 
-```mermaid
+``` mermaid
 flowchart TD
-    User["User (Browser)"] --> UI["app.py + ui_theme.py (Light/Dark FinTech SaaS UI)"]
-    UI --> W1["Headline & Stock Analyzer"]
-    UI --> W2["Live Financial News"]
-    UI --> W3["Historical News Impact"]
-    UI --> W4["AI Research Copilot"]
+    U["User / Browser"] --> APP["app.py + ui_theme.py"]
+    APP --> W1["Headline & Stock Analyzer"]
+    APP --> W2["Live Financial News"]
+    APP --> W3["Historical News Impact"]
+    APP --> W4["AI Research Copilot"]
 
-    W1 --> Analyser["analyser.py"]
-    W1 --> XAI["explainability.py (Occlusion & Entropy)"]
-    W1 --> Eval["evaluation.py (evaluation_results.json)"]
-    W2 --> News["live_news.py (Yahoo / RSS / Finnhub + Relevance)"]
-    W3 --> Hist["historical_impact.py (ET/IST No-Look-Ahead Event Study)"]
-    W4 --> Copilot["research_copilot.py (Grounded RAG + Optional Gemini/OpenAI)"]
+    W1 --> A["analyser.py"]
+    W1 --> X["explainability.py"]
+    W1 --> E["evaluation.py"]
+    W2 --> N["live_news.py"]
+    W3 --> H["historical_impact.py"]
+    W4 --> R["research_copilot.py"]
 
-    Analyser --> Utils["utils.py (FinBERT Cache, Tickers, Signals, yfinance, TF-IDF)"]
-    XAI --> Utils
-    News --> Utils
-    Hist --> News
-    Hist --> Utils
-    Copilot --> News
-    Copilot --> Hist
-    Copilot --> Eval
-    Copilot --> Utils
-    Analyser --> CSV["news.csv (1,499 historical rows)"]
+    A --> UT["utils.py"]
+    X --> UT
+    N --> UT
+    H --> N
+    H --> UT
+    R --> N
+    R --> H
+    R --> E
+    R --> UT
+
+    UT --> MODEL["FinBERT / yfinance / TF-IDF"]
+    A --> DATA["news.csv"]
+    E --> BENCH["evaluation_dataset.csv"]
 ```
-
----
 
 ## Measured Model Performance
 
-Measured directly on this project (`ProsusAI/finbert`, CPU PyTorch, `evaluation_dataset.csv`, **n = 45 balanced curated sanity headlines**: 15 positive / 15 neutral / 15 negative — *not* a substitute for large academic benchmarks such as Financial PhraseBank):
+The following results were measured using `evaluation_dataset.csv`, a
+**curated set of 45 headlines** (15 positive, 15 neutral and 15
+negative). This is an engineering sanity/regression benchmark, not a
+large or independently representative academic benchmark. It should not
+be interpreted as a guarantee of real-world market prediction accuracy.
 
-| Metric | `ProsusAI/finbert` | Keyword Baseline (`detect_financial_jargon`) | Gain |
-| :--- | :---: | :---: | :---: |
-| **Accuracy** | **91.11%** (41/45) | 68.89% (31/45) | **+22.22 pp** |
-| **Macro F1** | **0.9110** | 0.6844 | **+0.2266** |
-| **ECE (10-bin Calibration)** | **0.0867** | — | — |
-| **Multi-class Brier Score** | **0.1253** | — | — |
-| **Mean CPU Latency** | **45.8 ms / headline** | — | — |
+  Metric                                              FinBERT   Keyword baseline
+  -------------------------------------- -------------------- ------------------
+  Accuracy                                 **91.11% (41/45)**     68.89% (31/45)
+  Macro F1                                         **0.9110**             0.6844
+  Expected Calibration Error (10 bins)                 0.0867                ---
+  Multiclass Brier score                               0.1253                ---
+  Mean CPU latency                           45.8 ms/headline                ---
 
-Reproduce anytime with:
+Reproduce the benchmark locally:
 
-```powershell
+``` bash
 python evaluation.py
 ```
 
----
-
 ## Project Structure
 
-```text
+``` text
 Finance-Impact-Analyzer/
-├── app.py                        # Main Streamlit entrypoint (4 workspaces, 5 analyzer tabs)
-├── ui_theme.py                   # Centralized Dark/Light FinTech SaaS CSS & Plotly theme tokens
-├── utils.py                      # Cached FinBERT, ticker resolver, signals, yfinance, TF-IDF
-├── analyser.py                   # Headline orchestration & lazy matched-headline scoring
-├── explainability.py             # Uncertainty metrics & leave-one-out word occlusion XAI
-├── evaluation.py                 # Benchmark evaluation runner (ECE, Brier, confusion matrix)
-├── evaluation_dataset.csv        # Curated n=45 balanced evaluation dataset
-├── evaluation_results.json       # Real measured evaluation results artifact
-├── live_news.py                  # Yahoo Finance, Google News RSS & optional Finnhub + relevance
-├── historical_impact.py          # Timezone-aware, no-look-ahead-bias event-study engine
-├── research_copilot.py           # Grounded RAG copilot (optional Gemini/OpenAI + local fallback)
-├── login.py                      # Legacy public-access stub (no auth gate, zero credentials)
-├── news.csv                      # Bundled historical headline corpus (1,499 rows)
-├── requirements.txt              # CPU-only PyTorch index + compatible version bounds
+├── app.py
+├── ui_theme.py
+├── utils.py
+├── analyser.py
+├── explainability.py
+├── evaluation.py
+├── evaluation_dataset.csv
+├── evaluation_results.json
+├── live_news.py
+├── historical_impact.py
+├── research_copilot.py
+├── login.py
+├── news.csv
+├── requirements.txt
 ├── .streamlit/
-│   ├── config.toml               # Server, CORS/XSRF, minimal toolbar & safe error config
-│   └── secrets.toml.example      # Template for optional API keys (never commit secrets.toml)
+│   ├── config.toml
+│   └── secrets.toml.example
 ├── tests/
-│   ├── test_phase1.py            # Stabilization, ticker, NLP, signal & security tests (28)
-│   ├── test_phase2.py            # XAI uncertainty, occlusion & evaluation tests (11)
-│   ├── test_phase3.py            # News parsing, dedup, errors & relevance tests (21)
-│   ├── test_phase4.py            # Timezone alignment, returns & aggregation tests (10)
-│   └── test_phase5.py            # RAG retrieval, citations, LLM & safety tests (11)
+│   ├── test_phase1.py
+│   ├── test_phase2.py
+│   ├── test_phase3.py
+│   ├── test_phase4.py
+│   └── test_phase5.py
 ├── .gitignore
 └── README.md
 ```
 
----
-
 ## Installation & Local Execution
 
-```powershell
-# 1. Clone the repository
-git clone <your-github-repo-url>
+### 1. Clone the repository
+
+``` bash
+git clone https://github.com/RohitMahajan07d/Finance-Impact-Analyzer.git
 cd Finance-Impact-Analyzer
+```
 
-# 2. Create & activate a virtual environment (Python 3.11–3.13)
+### 2. Create and activate a virtual environment
+
+**Windows PowerShell**
+
+``` powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1      # Windows PowerShell
-# source .venv/bin/activate     # macOS / Linux
+.venv\Scripts\Activate.ps1
+```
 
-# 3. Install CPU-compatible dependencies
+**macOS / Linux**
+
+``` bash
+python -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Install dependencies
+
+``` bash
+python -m pip install --upgrade pip
 pip install -r requirements.txt
+```
 
-# 4. Run the application
+### 4. Run the application
+
+``` bash
 streamlit run app.py
 ```
 
-The application opens locally at **`http://localhost:8501`**.
+Open `http://localhost:8501` in your browser.
 
-> **First-Run Note:** On the first analysis, `ProsusAI/finbert` (~438 MB) is downloaded once from Hugging Face Hub and cached via `@st.cache_resource`. Subsequent requests reuse the cached model.
-
----
+> **First-run note:** FinBERT model files (approximately 438 MB) are
+> downloaded from Hugging Face on first use and cached for subsequent
+> runs.
 
 ## API & Secrets Configuration
 
-No API keys are required for core operation. Yahoo Finance, Google News RSS, FinBERT, event studies, and grounded local Copilot summaries all run without credentials.
+Core functionality does not require API keys. Yahoo Finance, Google News
+RSS, FinBERT, historical event studies and the local Copilot fallback
+can run without optional provider credentials.
 
-To enable optional providers locally, copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` (gitignored):
+To enable optional providers locally, copy
+`.streamlit/secrets.toml.example` to `.streamlit/secrets.toml`. Do not
+commit the actual secrets file.
 
-```toml
-# Optional: AI Research Copilot generative synthesis (Google AI Studio)
+Example configuration:
+
+``` toml
 GEMINI_API_KEY = "your-gemini-api-key"
 GEMINI_MODEL = "gemini-2.5-flash"
 
-# Optional: Alternative OpenAI-compatible provider
+# Optional OpenAI-compatible provider
 # OPENAI_API_KEY = "your-openai-api-key"
 # OPENAI_MODEL = "gpt-4o-mini"
 # OPENAI_BASE_URL = "https://api.openai.com/v1"
 
-# Optional: Finnhub Company News API (US tickers)
+# Optional Finnhub news provider
 # FINNHUB_API_KEY = "your-finnhub-api-key"
-
-# Optional: Pin Hugging Face revision hash for ProsusAI/finbert
-# FINBERT_REVISION = ""
 ```
 
----
+For Streamlit Community Cloud, add optional keys through the app's
+**Settings → Secrets**. Never place real API keys in source code, README
+files, screenshots or public commits.
 
 ## Testing
 
-Latest automated verification results for **Finance Impact Analyzer – Rohit Mahajan**:
+Recorded automated verification for this project:
 
-| Check | Result |
-| :--- | :--- |
-| **Unit tests (`tests.test_phase1`–`test_phase5`)** | **81 / 81 passed** (`0.502s`) |
-| **Syntax check (`py_compile`, 10 modules)** | **Passed** |
-| **Dependency check (`pip check`)** | **No broken requirements found** |
-| **Streamlit `AppTest` E2E matrix** | **17 / 17 passed** (4 workspaces, 5 tabs, Light/Dark, invalid inputs, history, Copilot) |
-| **Live integration checks** | Real FinBERT, Yahoo Finance (`NVDA`, `TSLA`, `INFY.NS`), Google News RSS, Occlusion XAI, Event Study, and Local RAG Copilot passed |
+  -----------------------------------------------------------------------
+  Check                               Result
+  ----------------------------------- -----------------------------------
+  Unit tests across Phases 1--5       **81 / 81 passed**
 
-Run locally:
+  Python syntax check                 Passed
 
-```powershell
-# Unit tests
+  Dependency check (`pip check`)      No broken requirements found
+
+  Streamlit AppTest                   **17 / 17 passed**
+
+  Live integration checks             FinBERT, Yahoo Finance, Google News
+                                      RSS, explainability, event study
+                                      and local RAG checks passed
+  -----------------------------------------------------------------------
+
+Run the unit tests:
+
+``` bash
 python -m unittest tests.test_phase1 tests.test_phase2 tests.test_phase3 tests.test_phase4 tests.test_phase5 -v
+```
 
-# Syntax check
+Run the syntax check:
+
+``` bash
 python -m py_compile app.py ui_theme.py analyser.py utils.py login.py explainability.py evaluation.py live_news.py historical_impact.py research_copilot.py
 ```
 
----
-
 ## Deployment
 
-Recommended deployment via **Streamlit Community Cloud**:
+The public application is deployed using **Streamlit Community Cloud**.
 
-1. Push the repository to **GitHub** (confirm `.venv/` and `.streamlit/secrets.toml` are NOT committed).
-2. Sign in to [Streamlit Community Cloud](https://share.streamlit.io) and click **New app**.
-3. Select the repository, branch (`main`), and main file path: **`app.py`**.
-4. Under **Advanced settings**, choose **Python 3.12** or **Python 3.13**.
-5. *(Optional)* Add API keys (`GEMINI_API_KEY`, `FINNHUB_API_KEY`, etc.) in **App settings → Secrets**.
-6. Click **Deploy** and verify all 4 workspaces on the live public URL.
+-   **Live application:** [Finance Impact
+    Analyzer](https://finance-impact-analyzer-mxzwwkstssrjwimffynnbp.streamlit.app/)
+-   **Source code:** [GitHub
+    repository](https://github.com/RohitMahajan07d/Finance-Impact-Analyzer)
+-   **Main file:** `app.py`
+-   **Branch:** `main`
 
-> **Cloud Memory Note:** `requirements.txt` uses `--extra-index-url https://download.pytorch.org/whl/cpu` to avoid multi-GB CUDA wheels, and `analyser.py` lazily scores only the top-3 matched CSV rows instead of all 1,499 rows. Because `ProsusAI/finbert` + PyTorch CPU is memory-intensive, verify stability under your deployed tier's RAM limit.
-
----
+The deployment uses CPU-compatible PyTorch dependencies. FinBERT and
+PyTorch can require substantial memory and startup time; availability
+may also depend on hosting limits and third-party news/market-data
+services.
 
 ## Screenshots
 
-*Add captured screenshots after visual review and live deployment:*
+### 1. Headline & Stock Analyzer
+![Headline & Stock Analyzer](<img width="679" height="320" alt="image" src="https://github.com/user-attachments/assets/7d69188a-9910-42e8-83c7-e4708e704f6c" />)
 
-- `Headline & Stock Analyzer` — Light Mode & Dark Mode *(placeholder)*
-- `Live Financial News` — relevance & sentiment badges *(placeholder)*
-- `Historical News Impact` — event-study charts & tables *(placeholder)*
-- `AI Research Copilot` — grounded chat & source citations *(placeholder)*
+### 2. Live Financial News
+![Live Financial News](<img width="680" height="320" alt="image" src="https://github.com/user-attachments/assets/6e7cd477-eeca-41f4-9ed2-692c7eec5173" />)
 
----
+### 3. Historical News Impact
+![Historical News Impact](<img width="677" height="317" alt="image" src="https://github.com/user-attachments/assets/846fb9ed-7c06-4ff9-bb7d-863c5e2d84e9" />)
+
+### 4. AI Research Copilot
+![AI Research Copilot](<img width="674" height="299" alt="image" src="https://github.com/user-attachments/assets/8a808d58-6f80-4952-ac92-d4d356bd9f12" />)
 
 ## Known Limitations
 
-- **Curated benchmark size:** `evaluation_dataset.csv` contains 45 headlines for engineering validation/regression testing; larger academic datasets (e.g., Financial PhraseBank) should be used for formal research claims.
-- **Session-only state:** Analysis history, live news pool, and chat history reset on full browser refresh or server restart.
-- **External feed limits:** Free Yahoo Finance and Google News RSS endpoints may rate-limit (HTTP 429) on shared cloud IPs and provide shorter lookback windows than paid financial archives.
-- **Raw event-study returns:** Post-news returns are not yet benchmark/beta-adjusted (abnormal returns / CAR) and use daily closes rather than intraday ticks.
-- **Near-duplicate news:** Normalized title deduplication may retain two differently worded articles covering the same event from different publishers.
-- **Optional LLM keys:** Gemini/OpenAI endpoints are verified via unit mocks unless real API keys are configured in `st.secrets`.
-- **Browser screenshot verification:** Automated screenshot/viewport checks require enabling Chrome remote debugging or manual inspection in a browser.
-- **Legacy `news.csv` tail quality:** Later rows of the bundled `news.csv` contain short generic phrases retained for backward compatibility.
-
----
+-   **Small evaluation dataset:** The benchmark contains 45 curated
+    headlines and is intended for engineering validation, not formal
+    academic claims.
+-   **Session-only state:** Analysis history, live-news pool and Copilot
+    chat may reset after a browser refresh or server restart.
+-   **External feed limits:** Free news and market-data providers may
+    rate-limit requests or offer limited historical coverage.
+-   **Raw event-study returns:** Current post-news returns are not
+    benchmark/beta-adjusted abnormal returns and use daily closes rather
+    than intraday data.
+-   **Near-duplicate news:** Differently worded reports about the same
+    event may remain as separate articles.
+-   **Optional LLM providers:** Generative provider behavior depends on
+    valid API credentials, provider availability and configured limits.
+    The local fallback remains available.
+-   **Hosting constraints:** Model initialization and inference are
+    resource-intensive and depend on the deployment environment.
 
 ## Financial Disclaimer
 
-**Finance Impact Analyzer – Rohit Mahajan is strictly for educational, research, and portfolio demonstration purposes.**
+**Finance Impact Analyzer is intended strictly for educational, research
+and portfolio demonstration purposes.**
 
-- Sentiment classifications, combined signals (`Strong Buy`, `Buy`, `Hold`, `Sell`, `Strong Sell`), event-study averages, and Copilot responses are **not financial, investment, legal, or tax advice**.
-- Historical post-news price associations **do not** prove causation and do not guarantee future price movements.
-- Market data and news from third-party feeds may be delayed, incomplete, or inaccurate.
-- Always conduct independent research and consult a qualified financial advisor before making investment decisions.
+-   Sentiment classifications, market signals, event-study results and
+    Copilot responses are not financial, investment, legal or tax
+    advice.
+-   Historical price associations do not establish causation or
+    guarantee future performance.
+-   Third-party market data and news may be delayed, incomplete or
+    inaccurate.
+-   Always conduct independent research and consult a qualified
+    financial professional before making investment decisions.
 
----
-
-## Original Source Acknowledgment
-
-This customized portfolio edition includes adaptations of the original **`MiniProj`** source code created by **Shahid Shaikh** and **Jaykumar Chaudhari**, used with permission. No claim is made that original third-party copyright has been transferred without formal written confirmation, and original source attribution is preserved accordingly.
-
-Third-party model, data, and library credits:
-- [`ProsusAI/finbert`](https://huggingface.co/ProsusAI/finbert) (Hugging Face)
-- [Yahoo Finance](https://finance.yahoo.com/) (`yfinance`), Google News RSS, and optional Finnhub API
-- Streamlit, PyTorch, Hugging Face `transformers`, scikit-learn, pandas, NumPy, Plotly, and Requests
-
----
-
-## License & Usage Note
-
-## Project Ownership
+## Project Ownership & Original Source Acknowledgment
 
 **Project Owner & Lead Developer: Rohit Mahajan**
 
-Finance Impact Analyzer is owned, developed, and maintained by Rohit Mahajan. The foundational MiniProj source code was created by Shahid Shaikh and Jaykumar Chaudhari and used with permission. Their original contributions are acknowledged.
+Rohit Mahajan owns and maintains this customized portfolio edition and
+is responsible for its project direction, enhancements, integrations,
+testing, documentation and ongoing development.
+
+The foundational `MiniProj` source code was created by **Shahid Shaikh**
+and **Jaykumar Chaudhari** and was used with permission. Their
+contributions and applicable rights to the original source code are
+acknowledged. No copyright transfer is claimed.
+
+## License & Usage Note
+
+No formal open-source license is currently included in this repository.
+Rights to original third-party source code remain with their respective
+rights holders. Contact the repository owner for questions about the
+customized portfolio edition; obtain appropriate permission from the
+relevant rights holders before reusing or redistributing original
+third-party code.
+
+------------------------------------------------------------------------
+
+**Built and maintained by Rohit Mahajan.**
