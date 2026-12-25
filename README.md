@@ -350,20 +350,6 @@ services.
 ### 4. AI Research Copilot
 <img width="100%" alt="AI Research Copilot" src="https://github.com/user-attachments/assets/8a808d58-6f80-4952-ac92-d4d356bd9f12" />
 
-## Screenshots
-
-### 1. Headline & Stock Analyzer
-![Headline & Stock Analyzer](<img width="679" height="320" alt="image" src="https://github.com/user-attachments/assets/7d69188a-9910-42e8-83c7-e4708e704f6c" />)
-
-### 2. Live Financial News
-![Live Financial News](<img width="680" height="320" alt="image" src="https://github.com/user-attachments/assets/6e7cd477-eeca-41f4-9ed2-692c7eec5173" />)
-
-### 3. Historical News Impact
-![Historical News Impact](<img width="677" height="317" alt="image" src="https://github.com/user-attachments/assets/846fb9ed-7c06-4ff9-bb7d-863c5e2d84e9" />)
-
-### 4. AI Research Copilot
-![AI Research Copilot](<img width="674" height="299" alt="image" src="https://github.com/user-attachments/assets/8a808d58-6f80-4952-ac92-d4d356bd9f12" />)
-
 ## Known Limitations
 
 -   **Small evaluation dataset:** The benchmark contains 45 curated
