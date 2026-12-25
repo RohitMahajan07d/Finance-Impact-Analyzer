@@ -336,6 +336,20 @@ PyTorch can require substantial memory and startup time; availability
 may also depend on hosting limits and third-party news/market-data
 services.
 
+## 📸 Application Screenshots
+
+### 1. Headline & Stock Analyzer
+<img width="100%" alt="Headline & Stock Analyzer" src="https://github.com/user-attachments/assets/7d69188a-9910-42e8-83c7-e4708e704f6c" />
+
+### 2. Live Financial News
+<img width="100%" alt="Live Financial News" src="https://github.com/user-attachments/assets/6e7cd477-eeca-41f4-9ed2-692c7eec5173" />
+
+### 3. Historical News Impact
+<img width="100%" alt="Historical News Impact" src="https://github.com/user-attachments/assets/846fb9ed-7c06-4ff9-bb7d-863c5e2d84e9" />
+
+### 4. AI Research Copilot
+<img width="100%" alt="AI Research Copilot" src="https://github.com/user-attachments/assets/8a808d58-6f80-4952-ac92-d4d356bd9f12" />
+
 ## Screenshots
 
 ### 1. Headline & Stock Analyzer
